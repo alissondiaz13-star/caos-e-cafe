@@ -1,5 +1,5 @@
 // Guarda o jogo no aparelho. Com internet, busca a versão nova; sem internet, usa a guardada.
-const V = 'caos-08394d6e61', L = ['./', 'jogo.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
+const V = 'caos-77a9807a4d', L = ['./', 'jogo.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 addEventListener('install', e => { skipWaiting(); e.waitUntil(caches.open(V).then(c => c.addAll(L))); });
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('caos-') && n !== V).map(n => caches.delete(n)))).then(() => clients.claim())));
 addEventListener('fetch', e => { if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
